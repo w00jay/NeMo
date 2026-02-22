@@ -930,7 +930,7 @@ class Model(Typing, Serialization, FileIO, HuggingFaceFileIO):
         url = location_in_the_cloud.replace(filename, "")
         cache_dir = Path.joinpath(resolve_cache_dir(), f'{filename[:-5]}')
         # If either description and location in the cloud changes, this will force re-download
-        cache_subfolder = hashlib.md5((location_in_the_cloud + description).encode('utf-8')).hexdigest()
+        cache_subfolder = hashlib.sha256((location_in_the_cloud + description).encode('utf-8')).hexdigest()
         # if file exists on cache_folder/subfolder, it will be re-used, unless refresh_cache is True
         nemo_model_file_in_cache = maybe_download_from_cloud(
             url=url, filename=filename, cache_dir=cache_dir, subfolder=cache_subfolder, refresh_cache=refresh_cache
@@ -1008,7 +1008,7 @@ class Model(Typing, Serialization, FileIO, HuggingFaceFileIO):
                     cache_subfolder.append(sibling.blob_id)
             cache_subfolder = sorted(cache_subfolder)
             cache_subfolder = "".join(cache_subfolder)
-            cache_subfolder = hashlib.md5(cache_subfolder.encode('utf-8')).hexdigest()
+            cache_subfolder = hashlib.sha256(cache_subfolder.encode('utf-8')).hexdigest()
 
             # if file exists on cache_folder/subfolder, it will be re-used, unless refresh_cache is True
             save_path = os.path.join(cache_dir, cache_subfolder)

@@ -71,7 +71,7 @@ def send_slack_notification():
     print({"blocks": blocks})
 
     # Send to Slack
-    response = requests.post(webhook_url, json={"blocks": blocks})
+    response = requests.post(webhook_url, json={"blocks": blocks}, timeout=30)
     response.raise_for_status()
 
 

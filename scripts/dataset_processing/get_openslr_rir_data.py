@@ -111,7 +111,7 @@ def __process_data(data_folder: str, dst_folder: str, manifest_file: str):
         os.makedirs(real_rir_folder)
     # split multi-channel rir files to single channel
     for rir_f in rirfiles:
-        n_chans = int(subprocess.check_output("soxi -c {0}".format(rir_f), shell=True))
+        n_chans = int(subprocess.check_output(['soxi', '-c', '{0}'].format(rir_f), shell=False))
         if n_chans == 1:
             copy(rir_f, real_rir_folder)
         else:
@@ -131,7 +131,7 @@ def __process_data(data_folder: str, dst_folder: str, manifest_file: str):
         entry = {}
         for rir in all_rirs:
             rir_file = os.path.join(dst_folder, rir)
-            duration = subprocess.check_output("soxi -D {0}".format(rir_file), shell=True)
+            duration = subprocess.check_output(['soxi', '-D', '{0}'].format(rir_file), shell=False)
             entry["audio_filepath"] = rir_file
             entry["duration"] = float(duration)
             entry["offset"] = 0

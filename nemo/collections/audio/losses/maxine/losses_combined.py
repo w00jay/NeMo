@@ -53,7 +53,7 @@ def restore_asr_model_from_cloud(location: str, refresh_cache: bool = False) -> 
     cache_dir = Path.joinpath(resolve_cache_dir(), f'{filename[:-5]}')
 
     # If location in the cloud changes, this will force re-download
-    cache_subfolder = hashlib.md5(location.encode('utf-8')).hexdigest()
+    cache_subfolder = hashlib.sha256(location.encode('utf-8')).hexdigest()
 
     nemo_model_file_in_cache = maybe_download_from_cloud(
         url=url, filename=filename, cache_dir=cache_dir, subfolder=cache_subfolder, refresh_cache=refresh_cache
